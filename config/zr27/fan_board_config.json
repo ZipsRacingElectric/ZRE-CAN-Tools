@@ -1,0 +1,43 @@
+{
+    "name":					"Fan-Board",
+	"canId":				"0x020",
+	"variables":
+	[
+		{
+			"address":	"0x0000",
+			"name":		"EEPROM_STATUS",
+			"type":		"uint8_t",
+			"comment":	"The status of the Fan Board's EEPROM. 0 => Hardware failure, 1 => Memory invalid, 3 => Memory valid."
+		},
+		{
+			"address": 	"0x0010",
+			"name": 	"FANS_ENABLE",
+			"type": 	"uint8_t",
+			"comment":  "Enables / Disables Accumulator Fans: 1 = Enable, 0 = Disable."
+		},
+		{
+			"address": 	"0x0011",
+			"name": 	"PWM_MIN_WIDTH",
+			"type": 	"uint8_t",
+			"comment": 	"The minimum width that the Pulse Width Modulation signal can have."
+		},
+		{
+			"address": 	"0x0012",
+			"name": 	"PWM_MAX_WIDTH",
+			"type": 	"uint8_t",
+			"comment":  "The maximum width that the Pulse Width Modulation signal can have."
+		},
+		{
+			"address": 	"0x0014",
+			"name": 	"TEMPERATURE_MIN",
+			"type":		"float",
+			"comment":  "The temperature at which fan PWM signal is at its minimum."
+		},
+		{
+			"address":  "0x0018",
+			"name": 	"TEMPERATURE_MAX",
+			"type":     "float",
+			"comment":  "The temperature at which fan PWM signal is at its maximum."
+		}
+    ]
+}
