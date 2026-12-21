@@ -1,8 +1,8 @@
 {
-	"name":												"zr26-charger",
+	"name":												"zr27-charger",
 	"dbcFiles":
 	[
-		"$ZRE_CANTOOLS_DIR/config/zr26/charger/charger.dbc"
+		"$ZRE_CANTOOLS_DIR/config/zr27/charger/charger.dbc"
 	],
 	"baseStyle":
 	{
@@ -21,7 +21,7 @@
 		{
 			"type":										"pageBms",
 			"name":										"BMS",
-			"bmsConfig":								"$ZRE_CANTOOLS_DIR/config/zr26/bms_config.json",
+			"bmsConfig":								"$ZRE_CANTOOLS_DIR/config/zr27/bms_config.json",
 			"deviceIndex":								"0",
 			"style":
 			{

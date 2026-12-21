@@ -1,9 +1,9 @@
 {
-	"name":												"zr26",
+	"name":												"zr27",
 	"dbcFiles":
 	[
-		"$ZRE_CANTOOLS_DIR/config/zr26/vehicle/main.dbc",
-		"$ZRE_CANTOOLS_DIR/config/zr26/vehicle/sensor.dbc"
+		"$ZRE_CANTOOLS_DIR/config/zr27/vehicle/main.dbc",
+		"$ZRE_CANTOOLS_DIR/config/zr27/vehicle/sensor.dbc"
 	],
 	"baseStyle":
 	{
@@ -726,7 +726,7 @@
 					"fontInvalidColor":					"#005636"
 				}
 			},
-			"diagramBackground":						"$ZRE_CANTOOLS_DIR/config/zr26/wireframe.png",
+			"diagramBackground":						"$ZRE_CANTOOLS_DIR/config/zr27/wireframe.png",
 			"diagramIndicators":
 			[
 				{
@@ -772,7 +772,7 @@
 					{
 						"type":							"canFaultPopup",
 						"deviceIndex":					"0",
-						"configPath":					"$ZRE_CANTOOLS_DIR/config/zr26/vcu_config.json",
+						"configPath":					"$ZRE_CANTOOLS_DIR/config/zr27/vcu_config.json",
 						"format":						"%s",
 						"width":						"200",
 						"height":						"0"
@@ -803,7 +803,7 @@
 					{
 						"type":							"canFaultPopup",
 						"deviceIndex":					"0",
-						"configPath":					"$ZRE_CANTOOLS_DIR/config/zr26/bms_config.json",
+						"configPath":					"$ZRE_CANTOOLS_DIR/config/zr27/bms_config.json",
 						"format":						"%s",
 						"width":						"200",
 						"height":						"0"
@@ -1003,7 +1003,7 @@
 		{
 			"type":										"pageBms",
 			"name":										"BMS",
-			"bmsConfig":								"$ZRE_CANTOOLS_DIR/config/zr26/bms_config.json",
+			"bmsConfig":								"$ZRE_CANTOOLS_DIR/config/zr27/bms_config.json",
 			"deviceIndex":								"0",
 			"style":
 			{
@@ -1068,7 +1068,7 @@
 			"style":
 			{
 			},
-			"warningBackground":						"$ZRE_CANTOOLS_DIR/config/zr26/warning_screen.png",
+			"warningBackground":						"$ZRE_CANTOOLS_DIR/config/zr27/warning_screen.png",
 			"sibInput":
 			{
 				"deviceIndex": 							"1"
