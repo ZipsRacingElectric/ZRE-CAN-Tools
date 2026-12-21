@@ -1,0 +1,83 @@
+{
+    "name":					"Energy-Meter-Emulator",
+	"canId":				"0x022",
+	"variables":
+	[
+		{
+			"address":	"0x0000",
+			"name":		"EEPROM_STATUS",
+			"type":		"uint8_t",
+			"comment":	"The status of the E-Meter's EEPROM. 0 => Hardware failure, 1 => Memory invalid, 3 => Memory valid."
+		},
+        {
+            "address":  "0x010",
+            "name":     "CURRENT",
+            "type":     "float",
+            "comment":  "The current broadcasted to the BMS by the E-Meter in amps (A)."   
+        },
+        {
+            "address":  "0x014",
+            "name":     "VOLTAGE",
+            "type":     "float",
+            "comment":  "The voltage broadcasted to the BMS by the E-Meter in volts (V)."
+        },
+        {
+            "address":  "0x018",
+            "name":     "VIOLATION",
+            "type":     "uint8_t",
+            "comment":  "The E-Meter has determined a violation has occured.(0 = No, 1 = Yes)."
+        },
+        {
+            "address":  "0x019",
+            "name":     "LOGGING",
+            "type":     "uint8_t",
+            "comment":  "The E-Meter is currently logging information. (0 = No, 1 = Yes)."
+        },
+        {
+            "address":   "0x01A",
+            "name":      "FAULT_ACTIVE",
+            "type":      "uint8_t",
+            "comment":   "The E-Meter has determined a fault is active. (0 = No, 1 = Yes)."   
+        },
+        {
+            "address":   "0x01B",
+            "name":      "FAULT_PREV_ACTIVE",
+            "type":      "uint8_t",
+            "comment":   "The E-Meter has determined a fault was previously active. (0 = No, 1 = Yes)."   
+        },
+        {
+            "address":   "0x01C",
+            "name":      "ENERGY",
+            "type":      "float",
+            "comment":   "The energy broadcasted to the BMS by the E-Meter in kilo watt hours (KWh)."
+        },
+        {
+			"address":	"0x1000",
+			"name":		"TEMPERATURE_MAX",
+			"type":		"float",
+			"mode":		"read_only",
+			"comment":	"The maximum sense line temperature reported by the BMS."
+		},
+        {
+            "address":  "0x1004",
+            "name":     "TEMPERATURE_MIN",
+            "type":     "float",
+            "mode":     "read_only",
+            "comment":  "The minimum sense line temperature reported by the BMS."
+        },
+        {
+            "address":  "0x1008",
+            "name":     "TEMPERATURE_AVG",
+            "type":     "float",
+            "mode":     "read_only",
+            "comment":  "The average sense line temperature reported by the BMS."
+        },
+        {
+            "address":  "0x100C",
+            "name":     "TEMPERATURE_MESSAGE_COUNT",
+            "type":     "uint32_t",
+            "mode":     "read_only",
+            "comment":  "The number of temperature messages broadcasted to the E-Meter, used to check freshness of CAN messages."
+        }
+    ]
+}

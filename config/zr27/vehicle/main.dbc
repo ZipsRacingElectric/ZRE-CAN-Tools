@@ -987,9 +987,28 @@ BO_ 532 VCU_TRACTION_SPEED: 5 Vector__XXX
  SG_ IMU_ACCELERATION_BIAS : 16|16@1- (0.0001,0) [0|0.8959] "g" Vector__XXX
  SG_ TRACTION_SELECTED_SPEED : 32|1@1+ (1,0) [0|1] "ENUM" Vector__XXX
 
+BO_ 269 E_METER_MEASUREMENT: 8 Vector__XXX
+ SG_ CURRENT : 0|32@1- (1,0) [-625|625] "A" Vector__XXX
+ SG_ VOLTAGE : 32|32@1- (1,0) [0|600] "V" Vector__XXX
+
+BO_ 1037 E_METER_STATUS: 8 Vector__XXX
+ SG_ VIOLATION : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FAULT_ACTIVE : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ LOGGING : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FAULT_PREV_ACTIVE : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ENERGY : 8|32@1- (1,0) [0|10000] "Whr" Vector__XXX
+
+BO_ 1549 E_METER_TEMPERATURE: 8 Vector__XXX
+ SG_ MINIMUM_CELL_TEMP : 16|16@1+ (0.1,0) [0|6553.5] "C" Vector__XXX
+ SG_ MAXIMUM_CELL_TEMP : 0|16@1+ (0.1,0) [0|6553.5] "C" Vector__XXX
+ SG_ AVERAGE_CELL_TEMP : 32|16@1+ (0.1,0) [0|6553.5] "C" Vector__XXX
+
 BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG";
 BA_DEF_  "BusType" STRING ;
 BA_DEF_DEF_  "BusType" "CAN";
+SIG_VALTYPE_ 269 CURRENT : 1;
+SIG_VALTYPE_ 269 VOLTAGE : 1;
+SIG_VALTYPE_ 1037 ENERGY : 1;
 
 
 

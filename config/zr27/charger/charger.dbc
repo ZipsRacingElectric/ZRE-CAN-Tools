@@ -714,6 +714,22 @@ BO_ 1839 BMS_SEGMENT_3_4_LTC_TEMPERATURES: 5 BMS
  SG_ BMS_LTC_8_TEMPERATURE : 20|10@1+ (0.125,-28) [-28|100] "C" Vector__XXX
  SG_ BMS_LTC_9_TEMPERATURE : 30|10@1+ (0.125,-28) [-28|100] "C" Vector__XXX
 
+BO_ 269 E_METER_MEASUREMENT: 8 Vector__XXX
+ SG_ CURRENT : 0|32@1- (1,0) [-625|625] "A" Vector__XXX
+ SG_ VOLTAGE : 32|32@1- (1,0) [0|600] "V" Vector__XXX
+
+BO_ 1037 E_METER_STATUS: 8 Vector__XXX
+ SG_ VIOLATION : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FAULT_ACTIVE : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ LOGGING : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FAULT_PREV_ACTIVE : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ENERGY : 8|32@1- (1,0) [0|10000] "Whr" Vector__XXX
+
+BO_ 1549 E_METER_TEMPERATURE: 8 Vector__XXX
+ SG_ MINIMUM_CELL_TEMP : 16|16@1+ (0.1,0) [0|6553.5] "C" Vector__XXX
+ SG_ MAXIMUM_CELL_TEMP : 0|16@1+ (0.1,0) [0|6553.5] "C" Vector__XXX
+ SG_ AVERAGE_CELL_TEMP : 32|16@1+ (0.1,0) [0|6553.5] "C" Vector__XXX
+
 BA_DEF_  "BusType" STRING ;
 BA_DEF_DEF_  "BusType" "CAN";
 
