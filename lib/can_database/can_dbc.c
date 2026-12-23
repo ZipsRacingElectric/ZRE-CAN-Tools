@@ -198,6 +198,7 @@ int parseSignal (list_t (canSignal_t)* signals, canMessage_t* message, char* lin
 		return handleMissing (dbcFile, lineNumber, "signal bit position");
 
 	// Copy the signal name
+	signal->isFloat32 = false;
 	signal->name = strdup (name);
 	if (signal->name == NULL)
 		return errno;
@@ -321,6 +322,8 @@ static int loadDbc (const char* dbcFile, list_t (canMessage_t)* messages, list_t
 
 	size_t lineNumber = 0;
 
+	const size_t firstMessage = listSize (canMessage_t) (messages);
+	const size_t firstSignal = listSize (canSignal_t) (signals);
 	ssize_t message = -1;
 	while (true)
 	{
@@ -366,6 +369,37 @@ static int loadDbc (const char* dbcFile, list_t (canMessage_t)* messages, list_t
 
 			if (parseSignal (signals, listGetReference (canMessage_t) (messages, message), line, dbcFile, lineNumber) != 0)
 				return errno;
+		}
+		else if (strcmp (keyword, "SIG_VALTYPE_") == 0)
+		{
+			// Ignore the bare keyword in NS_. Value types follow the message definitions.
+			if (line == NULL || *line == '\0')
+				continue;
+
+			unsigned long id;
+			unsigned type;
+			char name [4096], terminator;
+			if (sscanf (line, "%lu %4095[^ :\t] : %u %c", &id, name, &type, &terminator) != 4
+				|| terminator != ';' || type != 1)
+				continue;
+
+			// Lists can move during parsing. Resolve by index within this DBC only.
+			size_t base = firstSignal;
+			for (size_t i = firstMessage; i < listSize (canMessage_t) (messages); ++i)
+			{
+				canMessage_t* msg = listGetReference (canMessage_t) (messages, i);
+				if (msg->id == (id & ID_ID_BIT_MASK) && msg->ide == ((id & ID_IDE_BIT_MASK) != 0))
+				{
+					for (size_t j = 0; j < msg->signalCount; ++j)
+					{
+						canSignal_t* sig = listGetReference (canSignal_t) (signals, base + j);
+						if (sig->bitLength == 32 && strcmp (sig->name, name) == 0)
+							sig->isFloat32 = true;
+					}
+					break;
+				}
+				base += msg->signalCount;
+			}
 		}
 		else
 		{

@@ -79,6 +79,9 @@ struct canSignal
 	/// @brief The endianness of this signal. True => Intel format, false => Motorola format.
 	bool endianness;
 
+	/// @brief SIG_VALTYPE_ 1 indicates an IEEE 754 binary32 payload.
+	bool isFloat32;
+
 	/// @brief Bitmask for isolating this signal.
 	uint64_t bitmask;
 };

@@ -3,6 +3,7 @@
 
 // C Standard Library
 #include <math.h>
+#include <string.h>
 
 // Functions ------------------------------------------------------------------------------------------------------------------
 
@@ -27,6 +28,15 @@ float signalDecode (canSignal_t* signal, uint64_t payload)
 		for (int index = 0; index < signal->bitLength / 8; ++index)
 			reversed |= ((payload >> (index * 8)) & 0xFF) << (signal->bitLength - 8 - index * 8);
 		payload = reversed;
+	}
+
+	if (signal->isFloat32)
+	{
+		_Static_assert (sizeof (float) == sizeof (uint32_t), "Expected 32-bit float");
+		uint32_t bits = (uint32_t) payload;
+		float value;
+		memcpy (&value, &bits, sizeof (value));
+		return value * signal->scaleFactor + signal->offset;
 	}
 
 	// Perform sign extension
