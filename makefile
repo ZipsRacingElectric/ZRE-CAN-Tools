@@ -105,17 +105,35 @@ clean:
 
 # Make Dashboard and Run ------------------------------------------------------
 
-.PHONY: dash
+# Vehicle Dashboard -----------------------------------------------------------
+
+.PHONY: dash-vehicle
 
 ifeq ($(OS_TYPE), windows)
 
-dash: bin/dashboard-gui
-	./bin/dashboard-gui config/zr26/vehicle/dashboard_gui.json "COM*@1000000" "COM*@1000000"
+dash-vehicle: bin/dashboard-gui
+	./bin/dashboard-gui config/zr27/vehicle/dashboard_gui.json "COM*@1000000" "COM*@1000000"
 
 else
 
-dash: bin/dashboard-gui
-	./bin/dashboard-gui config/zr26/vehicle/dashboard_gui.json "/dev/tty*@1000000" "/dev/tty*@1000000"
+dash-vehicle: bin/dashboard-gui
+	./bin/dashboard-gui config/zr27/vehicle/dashboard_gui.json "/dev/tty*@1000000" "/dev/tty*@1000000"
+
+endif
+
+# Charger Dashboard -----------------------------------------------------------
+
+.PHONY: dash-charger
+
+ifeq ($(OS_TYPE), windows)
+
+dash-charger: bin/dashboard-gui
+	./bin/dashboard-gui config/zr27/charger/dashboard_gui.json "COM*@500000"
+
+else
+
+dash-charger: bin/dashboard-gui
+	./bin/dashboard-gui config/zr27/charger/dashboard_gui.json "/dev/tty*@500000"
 
 endif
 
